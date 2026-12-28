@@ -1,46 +1,41 @@
 #include <iostream>
 #include <sstream>
+#include <string>
+#include "calc.hpp"
 
 int main()
 {
-	std::cout << "Hello" << std::endl;
-	std::string line;
+	std::string line;	
 	
 	
-	double a, b, result;
-	char op;
 	
 	while(std::getline(std::cin, line))
 	{
 		std::istringstream iss (line);
+		double a, b;
+		char op;
 		iss >> a >> op >> b;
 
 		if(line == "quit" || line == "exit")
 		{
 			break;
 		}
+
 		if(line.empty())
 		{
 			continue;
 		}
-		switch(op)
+
+		Result r = compute(a,op,b);
+		if(r.ok)
 		{
-			case '+': result = a + b; break;
-			case '-': result = a - b; break;
-			case '*': result = a * b; break;
-			case '/':
-				if(b == 0) 
-				{
-					std::cerr << "Division by zero." << std::endl;
-					break;
-				}
-				result = a/b; break;
-			default:
-				std::cerr << "Unknown operator: " << op << std::endl;
-				break;
+			std::cout << r.value << '\n';
 		}
-		
-		std::cout << "Result: " << result << std::endl;
+
+		else
+		{
+			std::cerr << "Error " << r.error << '\n';
+		}
 	}
 	
 	return 0;

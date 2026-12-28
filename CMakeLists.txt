@@ -4,7 +4,7 @@ project(cpp_calc CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(calc src/main.cpp)
+add_executable(calc src/main.cpp src/calc.cpp src/calc.hpp)
 
 target_compile_options(calc PRIVATE -Wall -Wextra -Wpedantic)
 
